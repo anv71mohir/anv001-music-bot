@@ -24,7 +24,7 @@ async def search_music(message: types.Message):
 
     async with aiohttp.ClientSession() as session:
         async with session.get(url, params=params) as response:
-            data = await response.json()
+            data = await response.json(content_type=None)
 
     results = data.get("results", [])
     if not results:
